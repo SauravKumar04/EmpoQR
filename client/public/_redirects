@@ -1,0 +1,2 @@
+# Single-page app fallback: allows direct visits from a scanned /id/<token> QR URL.
+/*    /index.html   200
