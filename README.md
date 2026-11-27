@@ -22,7 +22,7 @@ Prerequisites: Node.js 20+ and a running MongoDB instance.
 
 2. Set `PUBLIC_BASE_URL` in `server/.env` to the public URL visitors will open after scanning. For local testing it can be `http://localhost:5173`; for phones on a network, use an HTTPS tunnel or deployed frontend URL. It is embedded in every QR code at creation time.
 
-3. Install packages and seed the initial administrator:
+3. Install packages and start the application. When `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set, the backend automatically provisions the initial administrator on startup. The seed command remains useful for manual/local setup:
 
    ```bash
    npm install
@@ -43,7 +43,7 @@ Prerequisites: Node.js 20+ and a running MongoDB instance.
 
 ## Security and privacy notes
 
-- There is intentionally no public registration. `npm run seed` creates/updates the sole initial admin from environment variables.
+- There is intentionally no public registration. The backend automatically creates or synchronizes the environment-configured initial admin whenever it starts; `npm run seed` provides the same action for manual/local setup. Set these variables only in the backend's private environment, never in frontend variables.
 - All management APIs require the signed HTTP-only cookie. The server validates inputs, restricts image formats/sizes, uses unique ID and token indexes, and applies rate limits.
 - QR codes contain only an unpredictable public URL, never employee information. They are generated again on demand from the stored token, so edits do not change the QR code.
 - Public API responses are constructed field-by-field. Phone number, parent name, date of birth, blood group, address, and photo stay private unless the administrator explicitly marks each as approved for public display.
