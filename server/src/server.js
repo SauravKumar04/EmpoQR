@@ -16,7 +16,14 @@ await bootstrapAdmin();
 const app = express();
 app.set('trust proxy', 1);
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-app.use(cors({ origin: config.frontendUrl, credentials: true }));
+app.use(cors({
+  origin(origin, callback) {
+    // Requests without an Origin are server-to-server or direct navigations.
+    if (!origin || config.frontendOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error('Origin is not allowed by CORS.'));
+  },
+  credentials: true,
+}));
 app.use(express.json({ limit: '100kb' })); app.use(cookieParser());
 app.use('/uploads', express.static(config.uploadDir, { maxAge: config.nodeEnv === 'production' ? '7d' : 0 }));
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: 'draft-8', legacyHeaders: false }));

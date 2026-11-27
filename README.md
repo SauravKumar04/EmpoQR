@@ -39,6 +39,7 @@ Prerequisites: Node.js 20+ and a running MongoDB instance.
 - Deploy the Vite `client/dist` build to a static host. Set `VITE_API_URL` to the HTTPS API URL during its build.
 - Deploy the Express `server` separately. Set `FRONTEND_URL` to the deployed frontend origin, `PUBLIC_BASE_URL` to that same public frontend origin, `NODE_ENV=production`, a strong `JWT_SECRET`, and an Atlas/production `MONGO_URI`.
 - Serve both apps over HTTPS. Secure cookies are enabled in production and cross-site deployments require HTTPS.
+- If the frontend and API use different domains, `FRONTEND_URL` must be the **exact** frontend browser URL (for example, `https://your-app.vercel.app`, with no trailing slash). The API sends a secure cross-site HTTP-only cookie automatically for HTTPS origins. Redeploy the API, then sign in again so the browser receives the new cookie. Multiple approved frontend origins may be comma-separated.
 - Local photo storage is configurable with `UPLOAD_DIR`, so a production server can mount a persistent disk volume there. For multi-instance or ephemeral production hosts, replace the Multer disk storage in `server/src/middleware/upload.js` with an object-store adapter (S3, Cloudinary, etc.) and store its persistent URL in `photoUrl`.
 
 ## Security and privacy notes
