@@ -1,0 +1,11 @@
+import mongoose from 'mongoose';
+import bcrypt from 'bcrypt';
+import { config, validateConfig } from '../config.js';
+import User from '../models/User.js';
+validateConfig();
+if (!config.adminEmail || !config.adminPassword) throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD before seeding.');
+await mongoose.connect(config.mongoUri);
+const password = await bcrypt.hash(config.adminPassword, 12);
+await User.findOneAndUpdate({ email: config.adminEmail.toLowerCase() }, { name: 'Administrator', email: config.adminEmail.toLowerCase(), password }, { upsert: true, new: true, setDefaultsOnInsert: true });
+console.log('Admin account seeded.');
+await mongoose.disconnect();
